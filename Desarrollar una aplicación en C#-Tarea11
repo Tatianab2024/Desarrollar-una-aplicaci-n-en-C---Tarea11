@@ -1,0 +1,98 @@
+using System;
+using System.Collections.Generic;
+
+class Traductor
+{
+    static void Main()
+    {
+        // 1. Diccionario base con palabras iniciales
+        Dictionary<string, string> diccionario = new Dictionary<string, string>()
+        {
+            {"time", "tiempo"},
+            {"person", "persona"},
+            {"year", "año"},
+            {"way", "camino"},
+            {"day", "día"},
+            {"thing", "cosa"},
+            {"man", "hombre"},
+            {"world", "mundo"},
+            {"life", "vida"},
+            {"hand", "mano"},
+            {"part", "parte"},
+            {"child", "niño"},
+            {"eye", "ojo"},
+            {"woman", "mujer"},
+            {"place", "lugar"},
+            {"work", "trabajo"},
+            {"week", "semana"},
+            {"case", "caso"},
+            {"point", "punto"},
+            {"government", "gobierno"},
+            {"company", "empresa"}
+        };
+
+        int opcion = -1;
+
+        while (opcion != 0)
+        {
+            // 2. Menú interactivo
+            Console.WriteLine("\n==================== MENÚ ====================");
+            Console.WriteLine("1. Traducir una frase");
+            Console.WriteLine("2. Agregar palabras al diccionario");
+            Console.WriteLine("0. Salir");
+            Console.Write("Seleccione una opción: ");
+            opcion = Convert.ToInt32(Console.ReadLine());
+
+            switch (opcion)
+            {
+                case 1:
+                    TraducirFrase(diccionario);
+                    break;
+                case 2:
+                    AgregarPalabra(diccionario);
+                    break;
+                case 0:
+                    Console.WriteLine("¡Hasta luego!");
+                    break;
+                default:
+                    Console.WriteLine("Opción inválida, intente nuevamente.");
+                    break;
+            }
+        }
+    }
+
+    static void TraducirFrase(Dictionary<string, string> diccionario)
+    {
+        Console.Write("Ingrese la frase en español/inglés: ");
+        string frase = Console.ReadLine();
+        string[] palabras = frase.Split(' ');
+        for (int i = 0; i < palabras.Length; i++)
+        {
+            string palabraMinuscula = palabras[i].ToLower().Trim(new char[] {'.', ',', '!', '?'});
+            if (diccionario.ContainsKey(palabraMinuscula))
+            {
+                palabras[i] = diccionario[palabraMinuscula];
+            }
+        }
+        string traduccion = string.Join(" ", palabras);
+        Console.WriteLine("Traducción parcial: " + traduccion);
+    }
+
+    static void AgregarPalabra(Dictionary<string, string> diccionario)
+    {
+        Console.Write("Ingrese la palabra en inglés: ");
+        string palabraIng = Console.ReadLine().ToLower();
+        Console.Write("Ingrese la traducción al español: ");
+        string palabraEsp = Console.ReadLine().ToLower();
+
+        if (!diccionario.ContainsKey(palabraIng))
+        {
+            diccionario.Add(palabraIng, palabraEsp);
+            Console.WriteLine("Palabra agregada correctamente.");
+        }
+        else
+        {
+            Console.WriteLine("La palabra ya existe en el diccionario.");
+        }
+    }
+}
